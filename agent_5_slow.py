@@ -26,21 +26,10 @@ def get_hotel_prices(city: str) -> str:
 
 
 model = ChatOllama(model="gpt-oss:120b", base_url="https://ollama.com")
-
 prompt = "You are a travel assistant. Use your tools."
-
 tools = [get_flight_prices, get_hotel_prices]
-
 agent = create_agent(model=model, tools=tools, system_prompt=prompt)
 
-question = "How much would a trip to Rome cost — flights and one hotel night?"
-print(f"\n[bold blue]Question:[/] {question}")
-
-start = time.time()
-result = agent.invoke({"messages": [{"role": "user", "content": question}]})
-elapsed = time.time() - start
-
-print(f"\n[bold green]Answer:[/] {result['messages'][-1].content}")
-print(f"\n[yellow]Total time: {elapsed:.1f}s. Where did it go? Open the trace waterfall.[/]")
-
-chat(agent, messages=result["messages"])
+print("[dim]Try: How much would a trip to Rome cost — flights and one hotel night?[/]")
+print("[dim]Feels slow? Open the trace waterfall and find WHERE the time went.[/]")
+chat(agent)

@@ -30,10 +30,12 @@ python cli.py             # show the menu
 python cli.py run 0       # run a demo by id (0-4 or 'evals')
 ```
 
-After each agent demo answers its scripted question, it drops into an
-interactive chat (`chat.py`) with the same agent and full conversation
-history — let the interns ask follow-ups and watch each turn appear as a
-new trace. Type `q` to move on to the next demo.
+Every agent demo opens straight into an interactive chat (`chat.py`) —
+you type the questions, the agent answers, and each turn appears as a new
+trace in LangSmith. A dim `Try: ...` hint at the top reminds you of the
+question that triggers each bug. Conversation history carries across
+turns; errors (recursion limit, parse failures) print in red and the chat
+keeps going. Type `q` to move on to the next demo.
 
 ## Session run-sheet
 

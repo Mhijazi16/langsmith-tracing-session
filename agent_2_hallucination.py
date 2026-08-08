@@ -25,19 +25,10 @@ def search_knowledge_base(topic: str) -> str:
 
 
 model = ChatOllama(model="gpt-oss:120b", base_url="https://ollama.com")
-
 prompt = "You are a customer support agent. Answer using the knowledge base."
-
 tools = [search_knowledge_base]
-
 agent = create_agent(model=model, tools=tools, system_prompt=prompt)
 
-question = "What is the refund policy for the Pro plan?"
-print(f"\n[bold blue]Question:[/] {question}")
-
-result = agent.invoke({"messages": [{"role": "user", "content": question}]})
-
-print(f"\n[bold green]Answer:[/] {result['messages'][-1].content}")
-print("\n[yellow]In the trace: the tool said 'No documents found'. Did the answer?[/]")
-
-chat(agent, messages=result["messages"])
+print("[dim]Try: What is the refund policy for the Pro plan?[/]")
+print("[dim]The KB has no refund policy — watch what the agent does.[/]")
+chat(agent)

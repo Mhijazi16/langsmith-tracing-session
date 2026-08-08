@@ -36,12 +36,5 @@ prompt = (
 tools = [get_weather, calculator]
 agent = create_agent(model=model, tools=tools, system_prompt=prompt)
 
-question = "What's the weather in Hebron right now, and what is 23.5 * 4?"
-print(f"\n[bold blue]Question:[/] {question}")
-
-result = agent.invoke({"messages": [{"role": "user", "content": question}]})
-
-print(f"\n[bold green]Answer:[/] {result['messages'][-1].content}")
-print("\n[dim]Now open https://smith.langchain.com — one trace, every step visible.[/]")
-
-chat(agent, messages=result["messages"])
+print("[dim]Try: What's the weather in Hebron right now, and what is 23.5 * 4?[/]")
+chat(agent)

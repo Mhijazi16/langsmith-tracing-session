@@ -5,7 +5,9 @@ from langchain_core.exceptions import OutputParserException
 from langchain_core.output_parsers import PydanticOutputParser
 from langchain_ollama import ChatOllama
 from pydantic import BaseModel, Field
-from rich import print
+from rich.console import Console
+
+console = Console()
 
 
 class SupportTicket(BaseModel):
@@ -23,16 +25,21 @@ Customer message: {message}"""
 model = ChatOllama(model="gpt-oss:120b", base_url="https://ollama.com")
 parser = PydanticOutputParser(pydantic_object=SupportTicket)
 
-message = "Your app deleted my invoice data and I have an audit tomorrow!!"
-print(f"\n[bold blue]Customer message:[/] {message}")
-
-raw = model.invoke(prompt.format(message=message))
-print(f"\n[dim]Model returned:[/] {raw.content}")
-
-try:
-    ticket = parser.parse(raw.content)
-    print(f"\n[bold green]Parsed ticket:[/] {ticket}")
-except OutputParserException as exc:
-    print("\n[bold red]OutputParserException![/]")
-    print(f"[red]{str(exc)[:400]}[/]")
-    print("\n[yellow]The model followed the PROMPT. The parser followed the SCHEMA.[/]")
+console.print("[dim]Type a customer complaint to turn into a ticket — 'q' to quit.[/]")
+console.print("[dim]Try: Your app deleted my invoice data and I have an audit tomorrow!![/]")
+while True:
+    try:
+        message = console.input("\n[bold blue]Customer:[/] ").strip()
+    except (KeyboardInterrupt, EOFError):
+        break
+    if message.lower() in ("q", "quit", "exit"):
+        break
+    if not message:
+        continue
+    raw = model.invoke(prompt.format(message=message))
+    console.print(f"\n[dim]Model returned:[/] {raw.content}")
+    try:
+        console.print(f"\n[bold green]Parsed ticket:[/] {parser.parse(raw.content)}")
+    except OutputParserException as exc:
+        console.print(f"\n[bold red]OutputParserException![/]\n[red]{str(exc)[:300]}[/]")
+        console.print("[yellow]The model followed the PROMPT. The parser followed the SCHEMA.[/]")
