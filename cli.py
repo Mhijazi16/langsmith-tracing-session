@@ -10,12 +10,36 @@ load_dotenv()
 app = typer.Typer(add_completion=False)
 
 DEMOS = {
-    "0": ("agent_0_working", "The working agent", "How an agent is built; a healthy trace"),
-    "1": ("agent_1_wrong_tool", "Wrong tool choice", "Swapped descriptions -> wrong tool called"),
-    "2": ("agent_2_hallucination", "Hallucination", "Empty KB result -> confident made-up answer"),
-    "3": ("agent_3_parse_failure", "Parsing failure", "Prompt/schema drift -> OutputParserException"),
-    "4": ("agent_4_loop", "Infinite loop", "Runaway agent stopped by the recursion limit"),
-    "evals": ("run_evals", "Run the evals", "Score the weather agent against a LangSmith dataset"),
+    "0": (
+        "agent_0_working",
+        "The working agent",
+        "How an agent is built; a healthy trace",
+    ),
+    "1": (
+        "agent_1_wrong_tool",
+        "Wrong tool choice",
+        "Swapped descriptions -> wrong tool called",
+    ),
+    "2": (
+        "agent_2_hallucination",
+        "Hallucination",
+        "Empty KB result -> confident made-up answer",
+    ),
+    "3": (
+        "agent_3_parse_failure",
+        "Parsing failure",
+        "Prompt/schema drift -> OutputParserException",
+    ),
+    "4": (
+        "agent_4_loop",
+        "Infinite loop",
+        "Runaway agent stopped by the recursion limit",
+    ),
+    "evals": (
+        "run_evals",
+        "Run the evals",
+        "Score the weather agent against a LangSmith dataset",
+    ),
 }
 
 
@@ -38,10 +62,14 @@ def run(demo: str) -> None:
         menu()
         raise typer.Exit(1)
     if not os.getenv("OLLAMA_API_KEY"):
-        print("[bold red]OLLAMA_API_KEY is not set.[/] Copy .env.example to .env and fill it in.")
+        print(
+            "[bold red]OLLAMA_API_KEY is not set.[/] Copy .env.example to .env and fill it in."
+        )
         raise typer.Exit(1)
     if os.getenv("LANGSMITH_TRACING", "").lower() != "true":
-        print("[yellow]Warning: LANGSMITH_TRACING != 'true' — this run will NOT be traced.[/]")
+        print(
+            "[yellow]Warning: LANGSMITH_TRACING != 'true' — this run will NOT be traced.[/]"
+        )
     runpy.run_module(DEMOS[demo][0], run_name="__main__")
 
 

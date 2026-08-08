@@ -1,10 +1,16 @@
-from dotenv import load_dotenv; load_dotenv()
+from dotenv import load_dotenv
+
+load_dotenv()
 from langchain.agents import create_agent
 from langchain.tools import tool
 from langchain_ollama import ChatOllama
 from rich import print
 
-FAKE_WEATHER = {"izmir": "32°C, sunny", "istanbul": "27°C, cloudy", "ankara": "24°C, clear"}
+FAKE_WEATHER = {
+    "izmir": "32°C, sunny",
+    "istanbul": "27°C, cloudy",
+    "ankara": "24°C, clear",
+}
 
 
 @tool
@@ -22,11 +28,10 @@ def calculator(expression: str) -> str:
 
 
 model = ChatOllama(model="gpt-oss:120b", base_url="https://ollama.com")
-
-prompt = "You are a helpful assistant. Use your tools when they apply, answer concisely."
-
+prompt = (
+    "You are a helpful assistant. Use your tools when they apply, answer concisely."
+)
 tools = [get_weather, calculator]
-
 agent = create_agent(model=model, tools=tools, system_prompt=prompt)
 
 question = "What's the weather in Izmir right now, and what is 23.5 * 4?"

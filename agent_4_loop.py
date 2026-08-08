@@ -1,4 +1,6 @@
-from dotenv import load_dotenv; load_dotenv()
+from dotenv import load_dotenv
+
+load_dotenv()
 from langchain.agents import create_agent
 from langchain.tools import tool
 from langchain_ollama import ChatOllama
@@ -18,8 +20,10 @@ def check_deployment_status(deployment_id: str) -> str:
 
 model = ChatOllama(model="gpt-oss:120b", base_url="https://ollama.com")
 
-prompt = ("You are a release manager. When asked about a deployment, keep "
-          "checking its status until it is READY. Do not stop before that.")
+prompt = (
+    "You are a release manager. When asked about a deployment, keep "
+    "checking its status until it is READY. Do not stop before that."
+)
 
 tools = [check_deployment_status]
 
