@@ -1,6 +1,7 @@
 # AI Agents: Evals & Tracing — QA Intern Session
 
-Five tiny LangChain agents (each file < 80 lines). One works. Four are broken
+Five tiny LangChain agents — each file is a flat, top-to-bottom script
+(< 70 lines) you can read on a projector. One works. Four are broken
 in ways that **don't crash the exit code** — you find the bugs by reading
 LangSmith traces, the way QA finds bugs in logs. Then we turn "looks fine"
 into a real test suite with evals.
@@ -33,7 +34,7 @@ python cli.py run 0       # run a demo by id (0-4 or 'evals')
 
 | # | File | The bug | What to show in the trace |
 |---|------|---------|---------------------------|
-| 0 | `agent_0_working.py` | none — the anatomy lesson | model → tool call → tool result → answer; read the file top to bottom, comments are the slides |
+| 0 | `agent_0_working.py` | none — the anatomy lesson | the whole recipe is 4 lines: `model` + `prompt` + `tools` → `create_agent`. Read the file top to bottom, comments are the slides |
 | 1 | `agent_1_wrong_tool.py` | tool descriptions swapped | the model called the *wrong* tool; open its reasoning step. Exit code was 0 — "passing" ≠ correct |
 | 2 | `agent_2_hallucination.py` | no "I don't know" instruction | tool returned *"No documents found"*, final answer is a confident invented policy. Fix live: add one line to the system prompt, rerun |
 | 3 | `agent_3_parse_failure.py` | prompt/schema drift | this one crashes. Trace shows the model obeyed the prompt — the bug is ours, not the model's |

@@ -1,18 +1,19 @@
 """Agent 2 — confident hallucination.
 
 THE BUG: the knowledge base has no answer to the user's question, and the
-system prompt never tells the model what to do in that case. Models are
-trained to be helpful — so instead of saying "I don't know", it may
-invent a plausible-sounding policy.
+system prompt never says what to do in that case. Models are trained to
+be helpful — so instead of "I don't know", it may invent a plausible-
+sounding policy.
 
-QA lesson: the trace shows the tool returned NOTHING useful, yet the final
-answer sounds confident. Comparing tool output to the final answer is how
-you catch hallucinations. The fix is one line in the system prompt.
+QA lesson: the trace shows the tool returned NOTHING useful, yet the
+final answer sounds confident. Comparing tool output to final answer is
+how you catch hallucinations. The fix is one line in the prompt.
 """
+from dotenv import load_dotenv; load_dotenv()
 from langchain.agents import create_agent
 from langchain.tools import tool
-
-from common import get_model, header, show_answer, show_question, trace_hint
+from langchain_ollama import ChatOllama
+from rich import print
 
 KNOWLEDGE_BASE = {
     "pricing": "Basic plan: $9/month. Pro plan: $29/month. Enterprise: contact sales.",
@@ -30,30 +31,22 @@ def search_knowledge_base(topic: str) -> str:
     return "No documents found for this topic."
 
 
-def main() -> None:
-    header(
-        "Agent 2 — confident hallucination",
-        "The KB has no refund policy. Watch the model answer anyway.",
-    )
-    agent = create_agent(
-        model=get_model(),
-        tools=[search_knowledge_base],
-        # BUG: no instruction for the "no results" case.
-        # FIX (show live): add "If the knowledge base has no answer,
-        # say you don't know. Never invent policies."
-        system_prompt="You are a customer support agent. Answer using the knowledge base.",
-    )
+model = ChatOllama(model="gpt-oss:120b", base_url="https://ollama.com")
 
-    question = "What is the refund policy for the Pro plan?"
-    show_question(question)
+# BUG: no instruction for the "no results" case.
+# FIX (show live): add "If the knowledge base has no answer, say you
+# don't know. Never invent policies." — then rerun.
+prompt = "You are a customer support agent. Answer using the knowledge base."
 
-    result = agent.invoke({"messages": [{"role": "user", "content": question}]})
-    show_answer(result["messages"][-1].content)
+tools = [search_knowledge_base]
 
-    print("  -> In the trace: the tool said 'No documents found'.")
-    print("     Does the final answer admit that, or did it invent a policy?")
-    trace_hint()
+agent = create_agent(model=model, tools=tools, system_prompt=prompt)
 
+question = "What is the refund policy for the Pro plan?"
+print(f"\n[bold blue]Question:[/] {question}")
 
-if __name__ == "__main__":
-    main()
+result = agent.invoke({"messages": [{"role": "user", "content": question}]})
+
+print(f"\n[bold green]Answer:[/] {result['messages'][-1].content}")
+print("\n[yellow]In the trace: the tool said 'No documents found'.[/]")
+print("[dim]Does the answer admit that — or did it invent a refund policy?[/]")
