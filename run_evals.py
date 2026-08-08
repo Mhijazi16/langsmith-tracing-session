@@ -20,7 +20,7 @@ def get_weather(city: str) -> str:
     return FAKE_WEATHER.get(city.lower(), f"No weather data for {city}")
 
 
-model = ChatOllama(model="gpt-oss:120b", base_url="https://ollama.com")
+model = ChatOllama(model="gpt-oss:20b", base_url="https://ollama.com")
 agent = create_agent(
     model=model,
     tools=[get_weather],

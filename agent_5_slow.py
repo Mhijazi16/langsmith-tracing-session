@@ -25,7 +25,7 @@ def get_hotel_prices(city: str) -> str:
     return f"Hotels in {city}: from $60/night."
 
 
-model = ChatOllama(model="gpt-oss:120b", base_url="https://ollama.com")
+model = ChatOllama(model="gpt-oss:20b", base_url="https://ollama.com")
 prompt = "You are a travel assistant. Use your tools."
 tools = [get_flight_prices, get_hotel_prices]
 agent = create_agent(model=model, tools=tools, system_prompt=prompt)

@@ -22,7 +22,7 @@ Reply with ONLY a JSON object with keys:
 
 Customer message: {message}"""
 
-model = ChatOllama(model="gpt-oss:120b", base_url="https://ollama.com")
+model = ChatOllama(model="gpt-oss:20b", base_url="https://ollama.com")
 parser = PydanticOutputParser(pydantic_object=SupportTicket)
 
 console.print("[dim]Type a customer complaint to turn into a ticket — 'q' to quit.[/]")

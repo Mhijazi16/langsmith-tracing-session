@@ -24,7 +24,7 @@ def customer_lookup(name: str) -> str:
     return CUSTOMERS.get(name.lower(), f"No customer named {name}")
 
 
-model = ChatOllama(model="gpt-oss:120b", base_url="https://ollama.com")
+model = ChatOllama(model="gpt-oss:20b", base_url="https://ollama.com")
 prompt = "You are an internal company assistant. Use your tools."
 tools = [office_info, customer_lookup]
 agent = create_agent(model=model, tools=tools, system_prompt=prompt)

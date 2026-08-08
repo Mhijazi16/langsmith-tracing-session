@@ -29,7 +29,7 @@ def calculator(expression: str) -> str:
     return str(eval(expression))
 
 
-model = ChatOllama(model="gpt-oss:120b", base_url="https://ollama.com")
+model = ChatOllama(model="gpt-oss:20b", base_url="https://ollama.com")
 prompt = (
     "You are a helpful assistant. Use your tools when they apply, answer concisely."
 )

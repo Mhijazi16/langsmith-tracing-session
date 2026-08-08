@@ -15,7 +15,7 @@ def check_deployment_status(deployment_id: str) -> str:
     return "Status: PENDING. Not ready yet — check again."
 
 
-model = ChatOllama(model="gpt-oss:120b", base_url="https://ollama.com")
+model = ChatOllama(model="gpt-oss:20b", base_url="https://ollama.com")
 prompt = (
     "You are a release manager. When asked about a deployment, keep "
     "checking its status until it is READY. Do not stop before that."
