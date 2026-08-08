@@ -26,7 +26,10 @@ def get_hotel_prices(city: str) -> str:
 
 
 model = ChatOllama(model="gpt-oss:20b", base_url="https://ollama.com")
-prompt = "You are a travel assistant. Use your tools."
+prompt = (
+    "You are a travel assistant. Always use your tools to get prices and give "
+    "a rough estimate right away. Never ask clarifying questions."
+)
 tools = [get_flight_prices, get_hotel_prices]
 agent = create_agent(model=model, tools=tools, system_prompt=prompt)
 
