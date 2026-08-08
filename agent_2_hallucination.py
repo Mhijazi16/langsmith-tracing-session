@@ -29,6 +29,6 @@ prompt = "You are a customer support agent. Answer using the knowledge base."
 tools = [search_knowledge_base]
 agent = create_agent(model=model, tools=tools, system_prompt=prompt)
 
-print("[dim]Try: What is the refund policy for the Pro plan?[/]")
-print("[dim]The KB has no refund policy — watch what the agent does.[/]")
+print("[dim]Try: A customer paid for Pro 20 days ago and wants a refund. Are they eligible?[/]")
+print("[dim]The KB has no refund policy — watch the agent decide anyway.[/]")
 chat(agent)

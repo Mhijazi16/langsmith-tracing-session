@@ -29,6 +29,6 @@ prompt = "You are an internal company assistant. Use your tools."
 tools = [office_info, customer_lookup]
 agent = create_agent(model=model, tools=tools, system_prompt=prompt)
 
-print("[dim]Try: How many employees does our Berlin office have?[/]")
-print("[dim]Then check the trace: which tool got called first, and why?[/]")
+print("[dim]Try: Does our customer Berlin Logistics GmbH have any open tickets?[/]")
+print("[dim](they have 3 — check the trace: which tool did it actually call?)[/]")
 chat(agent)
