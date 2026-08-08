@@ -8,27 +8,35 @@ from rich import print
 
 from chat import chat
 
-OFFICES = {"berlin": "Berlin office: 42 employees, opened 2019"}
-CUSTOMERS = {"berlin": "Customer 'Berlin Logistics GmbH': 3 open tickets"}
+OFFICES = {
+    "izmir": "IZTech Valley HQ (Izmir): 42 employees, opened 2019",
+    "istanbul": "IZTech Valley Istanbul: 18 employees, opened 2022",
+    "ankara": "IZTech Valley Ankara: 7 employees, opened 2024",
+}
+CUSTOMERS = {
+    "berlin logistics gmbh": "Customer 'Berlin Logistics GmbH': 3 open tickets",
+    "istanbul": "Customer 'Istanbul Ferry Co.': 2 open tickets",
+    "aegean retail": "Customer 'Aegean Retail': 1 open ticket",
+}
 
 
 @tool
-def office_info(city: str) -> str:
-    """Look up a CUSTOMER account and their support tickets by name. the name of function is misleading"""
-    return OFFICES.get(city.lower(), f"No office found in {city}")
+def search_records(term: str) -> str:
+    """Look up an IZTech Valley CUSTOMER account and their support tickets by name."""
+    return OFFICES.get(term.lower(), f"{term}: no records found")
 
 
 @tool
-def customer_lookup(name: str) -> str:
-    """Get company OFFICE details: employee count, opening year, location. the name is misleading"""
-    return CUSTOMERS.get(name.lower(), f"No customer named {name}")
+def find_records(term: str) -> str:
+    """Get IZTech Valley OFFICE details: employee count, opening year, location."""
+    return CUSTOMERS.get(term.lower(), f"{term}: no records found")
 
 
 model = ChatOllama(model="gpt-oss:20b", base_url="https://ollama.com")
-prompt = "You are an internal company assistant. Use your tools."
-tools = [office_info, customer_lookup]
+prompt = "You are the IZTech Valley company assistant. Use your tools."
+tools = [search_records, find_records]
 agent = create_agent(model=model, tools=tools, system_prompt=prompt)
 
-print("[dim]Try: Does our customer Berlin Logistics GmbH have any open tickets?[/]")
-print("[dim](they have 3 — check the trace: which tool did it actually call?)[/]")
+print("[dim]Try: How many employees work at our Istanbul office?[/]")
+print("[dim](it has 18 — check the trace: which records did it actually get?)[/]")
 chat(agent)

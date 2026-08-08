@@ -7,43 +7,43 @@ from langchain_ollama import ChatOllama
 from langsmith import Client
 from rich import print
 
-FAKE_WEATHER = {
-    "izmir": "32°C, sunny",
-    "istanbul": "27°C, cloudy",
-    "ankara": "24°C, clear",
+OFFICES = {
+    "izmir": "IZTech Valley HQ (Izmir): 42 employees, opened 2019",
+    "istanbul": "IZTech Valley Istanbul: 18 employees, opened 2022",
+    "ankara": "IZTech Valley Ankara: 7 employees, opened 2024",
 }
 
 
 @tool
-def get_weather(city: str) -> str:
-    """Get the current weather for a city."""
-    return FAKE_WEATHER.get(city.lower(), f"No weather data for {city}")
+def office_info(city: str) -> str:
+    """Get IZTech Valley office details for a city: employee count, opening year."""
+    return OFFICES.get(city.lower(), f"IZTech Valley has no office in {city}")
 
 
 model = ChatOllama(model="gpt-oss:20b", base_url="https://ollama.com")
 agent = create_agent(
     model=model,
-    tools=[get_weather],
-    system_prompt="You are a helpful assistant. Answer concisely.",
+    tools=[office_info],
+    system_prompt="You are the IZTech Valley company assistant. Answer concisely.",
 )
 
-DATASET = "qa-session-weather"
+DATASET = "iztech-valley-offices"
 EXAMPLES = [
     {
-        "inputs": {"question": "What's the weather in Izmir?"},
-        "outputs": {"must_mention": "32"},
+        "inputs": {"question": "How many employees work at the Izmir HQ?"},
+        "outputs": {"must_mention": "42"},
     },
     {
-        "inputs": {"question": "What's the weather in Istanbul?"},
-        "outputs": {"must_mention": "cloudy"},
+        "inputs": {"question": "When did the Istanbul office open?"},
+        "outputs": {"must_mention": "2022"},
     },
     {
-        "inputs": {"question": "What's the weather in Ankara?"},
-        "outputs": {"must_mention": "24"},
+        "inputs": {"question": "How many employees are in the Ankara office?"},
+        "outputs": {"must_mention": "7"},
     },
     {
-        "inputs": {"question": "What's the weather in Paris?"},
-        "outputs": {"must_mention": "19"},
+        "inputs": {"question": "How many employees work in our Paris office?"},
+        "outputs": {"must_mention": "12"},
     },
 ]
 

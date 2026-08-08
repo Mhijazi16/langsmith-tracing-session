@@ -1,10 +1,12 @@
 # AI Agents: Evals & Tracing — QA Intern Session
 
-Five tiny LangChain agents — each file is a flat, top-to-bottom script
-(< 70 lines) you can read on a projector. One works. Four are broken
-in ways that **don't crash the exit code** — you find the bugs by reading
-LangSmith traces, the way QA finds bugs in logs. Then we turn "looks fine"
-into a real test suite with evals.
+Six builds of the same agent: the **IZTech Valley company assistant**
+(offices in Izmir, Istanbul and Ankara; product: ValleyCloud hosting).
+Each file is a flat, top-to-bottom script you can read on a projector.
+Build 0 works. The others each have one defect — worse tools, a missing
+prompt line, a drifted schema — and most bugs **don't crash the exit
+code**: you find them by reading LangSmith traces, the way QA finds bugs
+in logs. Then we turn "looks fine" into a real test suite with evals.
 
 ## Setup
 
@@ -47,7 +49,7 @@ keeps going. Type `q` to move on to the next demo.
 | 3 | `agent_3_parse_failure.py` | prompt/schema drift | this one crashes. Trace shows the model obeyed the prompt — the bug is ours, not the model's |
 | 4 | `agent_4_loop.py` | no exit condition | the waterfall: same tool span 4-5× in a row, token count climbing. Cost is a quality attribute |
 | 5 | `agent_5_slow.py` | one tool takes 8 seconds | the trace waterfall: total time looks bad, but ONE span owns almost all of it. Latency debugging = reading waterfalls |
-| evals | `run_evals.py` | 1 of 5 cases fails by design | LangSmith → Datasets & Experiments: a pass/fail grid, just like a regression suite. Find the failing case, open its trace |
+| evals | `run_evals.py` | 1 of 4 cases fails by design | LangSmith → Datasets & Experiments: a pass/fail grid, just like a regression suite. Find the failing case, open its trace |
 
 **Suggested arc (~45 min):** run 0 and walk through the code (10 min) → run
 1, 2 and let interns find the bug in the trace themselves (15 min) → run 3, 4

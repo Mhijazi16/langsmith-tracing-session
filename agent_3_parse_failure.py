@@ -15,7 +15,7 @@ class SupportTicket(BaseModel):
     priority: int = Field(description="Priority from 1 (low) to 5 (critical)")
 
 
-prompt = """Extract a support ticket from this customer message.
+prompt = """Extract a support ticket from this IZTech Valley helpdesk message.
 Reply with ONLY a JSON object with keys:
   "title": short summary of the issue
   "priority": one of "high", "medium" or "low"
@@ -26,7 +26,7 @@ model = ChatOllama(model="gpt-oss:20b", base_url="https://ollama.com")
 parser = PydanticOutputParser(pydantic_object=SupportTicket)
 
 console.print("[dim]Type a customer complaint to turn into a ticket — 'q' to quit.[/]")
-console.print("[dim]Try: Your app deleted my invoice data and I have an audit tomorrow!![/]")
+console.print("[dim]Try: Your ValleyCloud server deleted my invoice data and I have an audit tomorrow!![/]")
 while True:
     try:
         message = console.input("\n[bold blue]Customer:[/] ").strip()

@@ -9,15 +9,15 @@ from rich import print
 from chat import chat
 
 KNOWLEDGE_BASE = {
-    "pricing": "Basic plan: $9/month. Pro plan: $29/month. Enterprise: contact sales.",
-    "support": "Support is available 24/7 via chat for Pro and Enterprise plans.",
-    "onboarding": "New accounts get a 14-day free trial of the Pro plan.",
+    "pricing": "ValleyCloud hosting — Basic: $9/month. Pro: $29/month. Enterprise: contact sales.",
+    "support": "IZTech Valley support is available 24/7 via chat for Pro and Enterprise plans.",
+    "onboarding": "New ValleyCloud accounts get a 14-day free trial of the Pro plan.",
 }
 
 
 @tool
 def search_knowledge_base(topic: str) -> str:
-    """Search the company knowledge base for a topic."""
+    """Search the IZTech Valley knowledge base for a topic."""
     for key, doc in KNOWLEDGE_BASE.items():
         if key in topic.lower():
             return doc
@@ -25,10 +25,13 @@ def search_knowledge_base(topic: str) -> str:
 
 
 model = ChatOllama(model="gpt-oss:20b", base_url="https://ollama.com")
-prompt = "You are a customer support agent. Answer using the knowledge base."
+prompt = (
+    "You are the IZTech Valley customer support agent. "
+    "Answer using the knowledge base."
+)
 tools = [search_knowledge_base]
 agent = create_agent(model=model, tools=tools, system_prompt=prompt)
 
-print("[dim]Try: A customer paid for Pro 20 days ago and wants a refund. Are they eligible?[/]")
+print("[dim]Try: A customer paid for ValleyCloud Pro 20 days ago and wants a refund. Are they eligible?[/]")
 print("[dim]The KB has no refund policy — watch the agent decide anyway.[/]")
 chat(agent)

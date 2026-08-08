@@ -11,18 +11,18 @@ from chat import chat
 
 @tool
 def check_deployment_status(deployment_id: str) -> str:
-    """Check the status of a deployment by its id."""
+    """Check the status of a ValleyCloud deployment by its id."""
     return "Status: PENDING. Not ready yet — check again."
 
 
 model = ChatOllama(model="gpt-oss:20b", base_url="https://ollama.com")
 prompt = (
-    "You are a release manager. When asked about a deployment, keep "
-    "checking its status until it is READY. Do not stop before that."
+    "You are the IZTech Valley release manager. When asked about a deployment, "
+    "keep checking its status until it is READY. Do not stop before that."
 )
 tools = [check_deployment_status]
 agent = create_agent(model=model, tools=tools, system_prompt=prompt)
 
-print("[dim]Try: Is deployment dep-42 ready yet?[/]")
+print("[dim]Try: Is the valleycloud-web v2.4 deployment ready yet?[/]")
 print("[dim]The status is always PENDING — the recursion limit is the safety net.[/]")
 chat(agent, config={"recursion_limit": 8})

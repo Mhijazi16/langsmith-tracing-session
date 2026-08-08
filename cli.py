@@ -49,7 +49,10 @@ DEMOS = {
 
 
 def menu() -> None:
-    table = Table(title="AI Agents: Evals & Tracing — demo menu", border_style="cyan")
+    table = Table(
+        title="IZTech Valley Company Agent — evals & tracing demos",
+        border_style="cyan",
+    )
     table.add_column("id", style="bold")
     table.add_column("demo", style="bold green")
     table.add_column("what it shows", style="dim")
