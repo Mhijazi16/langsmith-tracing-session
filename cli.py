@@ -35,6 +35,11 @@ DEMOS = {
         "Infinite loop",
         "Runaway agent stopped by the recursion limit",
     ),
+    "5": (
+        "agent_5_slow",
+        "Latency issue",
+        "One slow tool -> find the 8s span in the trace waterfall",
+    ),
     "evals": (
         "run_evals",
         "Run the evals",

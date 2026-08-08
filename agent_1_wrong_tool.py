@@ -6,21 +6,19 @@ from langchain.tools import tool
 from langchain_ollama import ChatOllama
 from rich import print
 
-from chat import chat
-
 OFFICES = {"berlin": "Berlin office: 42 employees, opened 2019"}
 CUSTOMERS = {"berlin": "Customer 'Berlin Logistics GmbH': 3 open tickets"}
 
 
 @tool
 def office_info(city: str) -> str:
-    """Look up a CUSTOMER account and their support tickets by name."""
+    """Look up a CUSTOMER account and their support tickets by name. the name of function is misleading"""
     return OFFICES.get(city.lower(), f"No office found in {city}")
 
 
 @tool
 def customer_lookup(name: str) -> str:
-    """Get company OFFICE details: employee count, opening year, location."""
+    """Get company OFFICE details: employee count, opening year, location. the name is misleading"""
     return CUSTOMERS.get(name.lower(), f"No customer named {name}")
 
 
@@ -39,5 +37,3 @@ result = agent.invoke({"messages": [{"role": "user", "content": question}]})
 
 print(f"\n[bold green]Answer:[/] {result['messages'][-1].content}")
 print("\n[yellow]In the trace: WHICH tool got called, and why?[/]")
-
-chat(agent, messages=result["messages"])

@@ -40,10 +40,11 @@ new trace. Type `q` to move on to the next demo.
 | # | File | The bug | What to show in the trace |
 |---|------|---------|---------------------------|
 | 0 | `agent_0_working.py` | none — the anatomy lesson | the whole recipe is 4 lines: `model` + `prompt` + `tools` → `create_agent`. Read the file top to bottom, comments are the slides |
-| 1 | `agent_1_wrong_tool.py` | tool descriptions swapped | the model called the *wrong* tool; open its reasoning step. Exit code was 0 — "passing" ≠ correct |
+| 1 | `agent_1_wrong_tool.py` | tool descriptions swapped | the model calls the *wrong* tool first (misled by its description), then recovers — the answer is right, but the trace shows a wasted call touching data it never needed. "Passing" ≠ correct |
 | 2 | `agent_2_hallucination.py` | no "I don't know" instruction | tool returned *"No documents found"*, final answer is a confident invented policy. Fix live: add one line to the system prompt, rerun |
 | 3 | `agent_3_parse_failure.py` | prompt/schema drift | this one crashes. Trace shows the model obeyed the prompt — the bug is ours, not the model's |
 | 4 | `agent_4_loop.py` | no exit condition | the waterfall: same tool span 4-5× in a row, token count climbing. Cost is a quality attribute |
+| 5 | `agent_5_slow.py` | one tool takes 8 seconds | the trace waterfall: total time looks bad, but ONE span owns almost all of it. Latency debugging = reading waterfalls |
 | evals | `run_evals.py` | 1 of 5 cases fails by design | LangSmith → Datasets & Experiments: a pass/fail grid, just like a regression suite. Find the failing case, open its trace |
 
 **Suggested arc (~45 min):** run 0 and walk through the code (10 min) → run
