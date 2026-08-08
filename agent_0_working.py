@@ -6,10 +6,12 @@ from langchain.tools import tool
 from langchain_ollama import ChatOllama
 from rich import print
 
+from chat import chat
+
 FAKE_WEATHER = {
-    "izmir": "32°C, sunny",
-    "istanbul": "27°C, cloudy",
-    "ankara": "24°C, clear",
+    "hebron": "32°C, sunny",
+    "yafa": "27°C, cloudy",
+    "london": "24°C, clear",
 }
 
 
@@ -34,10 +36,12 @@ prompt = (
 tools = [get_weather, calculator]
 agent = create_agent(model=model, tools=tools, system_prompt=prompt)
 
-question = "What's the weather in Izmir right now, and what is 23.5 * 4?"
+question = "What's the weather in Hebron right now, and what is 23.5 * 4?"
 print(f"\n[bold blue]Question:[/] {question}")
 
 result = agent.invoke({"messages": [{"role": "user", "content": question}]})
 
 print(f"\n[bold green]Answer:[/] {result['messages'][-1].content}")
 print("\n[dim]Now open https://smith.langchain.com — one trace, every step visible.[/]")
+
+chat(agent, messages=result["messages"])

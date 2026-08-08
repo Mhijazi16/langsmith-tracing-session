@@ -30,6 +30,11 @@ python cli.py             # show the menu
 python cli.py run 0       # run a demo by id (0-4 or 'evals')
 ```
 
+After each agent demo answers its scripted question, it drops into an
+interactive chat (`chat.py`) with the same agent and full conversation
+history — let the interns ask follow-ups and watch each turn appear as a
+new trace. Type `q` to move on to the next demo.
+
 ## Session run-sheet
 
 | # | File | The bug | What to show in the trace |

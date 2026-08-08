@@ -7,6 +7,8 @@ from langchain_ollama import ChatOllama
 from langgraph.errors import GraphRecursionError
 from rich import print
 
+from chat import chat
+
 call_count = 0
 
 
@@ -42,3 +44,5 @@ except GraphRecursionError:
     print("\n[bold red]GraphRecursionError:[/] hit the recursion limit.")
     print(f"The tool was called [bold]{call_count} times[/] — always PENDING.")
     print("[dim]In the trace: the same span, over and over. Check the token count.[/]")
+
+chat(agent)

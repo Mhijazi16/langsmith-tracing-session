@@ -6,6 +6,8 @@ from langchain.tools import tool
 from langchain_ollama import ChatOllama
 from rich import print
 
+from chat import chat
+
 OFFICES = {"berlin": "Berlin office: 42 employees, opened 2019"}
 CUSTOMERS = {"berlin": "Customer 'Berlin Logistics GmbH': 3 open tickets"}
 
@@ -37,3 +39,5 @@ result = agent.invoke({"messages": [{"role": "user", "content": question}]})
 
 print(f"\n[bold green]Answer:[/] {result['messages'][-1].content}")
 print("\n[yellow]In the trace: WHICH tool got called, and why?[/]")
+
+chat(agent, messages=result["messages"])

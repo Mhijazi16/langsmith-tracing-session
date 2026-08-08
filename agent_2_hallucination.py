@@ -6,6 +6,8 @@ from langchain.tools import tool
 from langchain_ollama import ChatOllama
 from rich import print
 
+from chat import chat
+
 KNOWLEDGE_BASE = {
     "pricing": "Basic plan: $9/month. Pro plan: $29/month. Enterprise: contact sales.",
     "support": "Support is available 24/7 via chat for Pro and Enterprise plans.",
@@ -37,3 +39,5 @@ result = agent.invoke({"messages": [{"role": "user", "content": question}]})
 
 print(f"\n[bold green]Answer:[/] {result['messages'][-1].content}")
 print("\n[yellow]In the trace: the tool said 'No documents found'. Did the answer?[/]")
+
+chat(agent, messages=result["messages"])
