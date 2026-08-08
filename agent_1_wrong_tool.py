@@ -1,13 +1,3 @@
-"""Agent 1 — wrong tool choice.
-
-THE BUG: the two tool descriptions were accidentally swapped.
-The code runs without errors, the tools themselves work perfectly —
-but the model reads DESCRIPTIONS to pick a tool, so it calls the wrong
-one and answers from the wrong data.
-
-QA lesson: a "passing" run is not the same as a correct run — you catch
-this in the trace, not in the exit code.
-"""
 from dotenv import load_dotenv; load_dotenv()
 from langchain.agents import create_agent
 from langchain.tools import tool
@@ -18,7 +8,6 @@ OFFICES = {"berlin": "Berlin office: 42 employees, opened 2019"}
 CUSTOMERS = {"berlin": "Customer 'Berlin Logistics GmbH': 3 open tickets"}
 
 
-# The descriptions below are swapped — a one-line copy/paste mistake.
 @tool
 def office_info(city: str) -> str:
     """Look up a CUSTOMER account and their support tickets by name."""
@@ -46,4 +35,3 @@ result = agent.invoke({"messages": [{"role": "user", "content": question}]})
 
 print(f"\n[bold green]Answer:[/] {result['messages'][-1].content}")
 print("\n[yellow]In the trace: WHICH tool got called, and why?[/]")
-print("[dim]The model trusted the (swapped) descriptions, not the tool names.[/]")

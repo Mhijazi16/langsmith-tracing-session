@@ -1,4 +1,3 @@
-"""Friendly CLI for the session. Run `python cli.py` to see the menu."""
 import os
 import runpy
 

@@ -1,15 +1,3 @@
-"""Agent 4 — the infinite loop (runaway agent).
-
-THE BUG: the prompt says "keep checking until the deployment is READY",
-but the status endpoint always returns PENDING. The model obediently
-loops: check -> PENDING -> check -> PENDING -> ...
-
-Without a limit this burns tokens (= money) forever. recursion_limit is
-the safety net: it kills the run after N steps with GraphRecursionError.
-
-QA lesson: look at the trace waterfall — the same tool call repeated over
-and over, token count climbing. Cost is a testable quality attribute.
-"""
 from dotenv import load_dotenv; load_dotenv()
 from langchain.agents import create_agent
 from langchain.tools import tool
@@ -30,7 +18,6 @@ def check_deployment_status(deployment_id: str) -> str:
 
 model = ChatOllama(model="gpt-oss:120b", base_url="https://ollama.com")
 
-# BUG: no exit condition for the "never succeeds" case.
 prompt = ("You are a release manager. When asked about a deployment, keep "
           "checking its status until it is READY. Do not stop before that.")
 
@@ -42,7 +29,6 @@ question = "Is deployment dep-42 ready yet?"
 print(f"\n[bold blue]Question:[/] {question}")
 
 try:
-    # The safety net: without this, the loop only ends when tokens run out.
     agent.invoke(
         {"messages": [{"role": "user", "content": question}]},
         config={"recursion_limit": 8},
