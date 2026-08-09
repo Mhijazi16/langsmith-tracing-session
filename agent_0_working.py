@@ -9,9 +9,9 @@ from rich import print
 from chat import chat
 
 OFFICES = {
-    "izmir": "IZTech Valley HQ (Izmir): 42 employees, opened 2019",
-    "istanbul": "IZTech Valley Istanbul: 18 employees, opened 2022",
-    "ankara": "IZTech Valley Ankara: 7 employees, opened 2024",
+    "hebron": "IZTech Valley HQ (Hebron): 42 employees, opened 2019",
+    "nablus": "IZTech Valley Nablus: 18 employees, opened 2022",
+    "yafa": "IZTech Valley Yafa: 7 employees, opened 2024",
 }
 
 
@@ -38,6 +38,6 @@ tools = [office_info, calculator]
 agent = create_agent(model=model, tools=tools, system_prompt=prompt)
 
 print(
-    "[dim]Try: How many people work at our Izmir HQ, and if each costs $3000/month, what's the payroll?[/]"
+    "[dim]Try: How many people work at our Hebron HQ, and if each costs $3000/month, what's the payroll?[/]"
 )
 chat(agent)
