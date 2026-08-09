@@ -26,6 +26,7 @@ Reply with ONLY a JSON object with keys:
 Customer message: {message}"""
 
 model = ChatOllama(model="gpt-oss:20b", base_url="https://ollama.com")
+# model = ChatOllama(model="llama3.2")  # local Ollama, run: ollama pull llama3.2
 parser = PydanticOutputParser(pydantic_object=SupportTicket)
 
 console.print("[bold cyan]Agent 3 — parse failure[/] · no tools, model + strict Pydantic parser · prompt/schema drift crashes it")

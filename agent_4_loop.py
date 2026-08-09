@@ -19,6 +19,7 @@ def check_deployment_status(deployment_id: str) -> str:
 
 
 model = ChatOllama(model="gpt-oss:20b", base_url="https://ollama.com")
+# model = ChatOllama(model="llama3.2")  # local Ollama, run: ollama pull llama3.2
 prompt = (
     "You are the IZTech Valley release manager. When asked about a deployment, "
     "keep checking its status until it is READY. Do not stop before that."

@@ -35,6 +35,7 @@ def get_support_addon_price(tier: str) -> str:
 
 
 model = ChatOllama(model="gpt-oss:20b", base_url="https://ollama.com")
+# model = ChatOllama(model="llama3.2")  # local Ollama, run: ollama pull llama3.2
 prompt = (
     "You are the IZTech Valley sales assistant. Always use your tools to get "
     "prices and quote right away. Never ask clarifying questions."

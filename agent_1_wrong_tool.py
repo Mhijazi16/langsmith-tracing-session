@@ -36,6 +36,7 @@ def find_records(term: str) -> str:
 
 
 model = ChatOllama(model="gpt-oss:20b", base_url="https://ollama.com")
+# model = ChatOllama(model="llama3.2")  # local Ollama, run: ollama pull llama3.2
 prompt = "You are the IZTech Valley company assistant. Use your tools."
 tools = [search_records, find_records]
 agent = create_agent(model=model, tools=tools, system_prompt=prompt)
