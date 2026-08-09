@@ -1,7 +1,10 @@
 import time
 
+import warnings
+
 from dotenv import load_dotenv
 
+warnings.filterwarnings("ignore", message="Core Pydantic V1")
 load_dotenv()
 from langchain.agents import create_agent
 from langchain.tools import tool
@@ -39,6 +42,7 @@ prompt = (
 tools = [get_plan_price, get_support_addon_price]
 agent = create_agent(model=model, tools=tools, system_prompt=prompt)
 
+print("[bold cyan]Agent 5 — latency[/] · tools: get_plan_price (slow legacy API), get_support_addon_price · right answer, 8s lost in one span")
 print("[dim]Try: How much per month for ValleyCloud Pro plus premium support?[/]")
 print("[dim]Feels slow? Open the trace waterfall and find WHERE the time went.[/]")
 chat(agent)

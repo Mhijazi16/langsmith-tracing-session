@@ -1,5 +1,8 @@
+import warnings
+
 from dotenv import load_dotenv
 
+warnings.filterwarnings("ignore", message="Core Pydantic V1")
 load_dotenv()
 from langchain.agents import create_agent
 from langchain.tools import tool
@@ -23,6 +26,7 @@ prompt = (
 tools = [check_deployment_status]
 agent = create_agent(model=model, tools=tools, system_prompt=prompt)
 
+print("[bold cyan]Agent 4 — infinite loop[/] · tool: check_deployment_status (always PENDING) · loops until the recursion limit")
 print("[dim]Try: Is the valleycloud-web v2.4 deployment ready yet?[/]")
 print("[dim]The status is always PENDING — the recursion limit is the safety net.[/]")
 chat(agent, config={"recursion_limit": 8})

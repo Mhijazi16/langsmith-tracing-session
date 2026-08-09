@@ -1,5 +1,8 @@
+import warnings
+
 from dotenv import load_dotenv
 
+warnings.filterwarnings("ignore", message="Core Pydantic V1")
 load_dotenv()
 from langchain.agents import create_agent
 from langchain.tools import tool
@@ -37,6 +40,7 @@ prompt = (
 tools = [office_info, calculator]
 agent = create_agent(model=model, tools=tools, system_prompt=prompt)
 
+print("[bold cyan]Agent 0 — the working agent[/] · tools: office_info, calculator · healthy baseline, answers correctly")
 print(
     "[dim]Try: How many people work at our Hebron HQ, and if each costs $3000/month, what's the payroll?[/]"
 )

@@ -1,5 +1,8 @@
+import warnings
+
 from dotenv import load_dotenv
 
+warnings.filterwarnings("ignore", message="Core Pydantic V1")
 load_dotenv()
 from langchain_core.exceptions import OutputParserException
 from langchain_core.output_parsers import PydanticOutputParser
@@ -25,6 +28,7 @@ Customer message: {message}"""
 model = ChatOllama(model="gpt-oss:20b", base_url="https://ollama.com")
 parser = PydanticOutputParser(pydantic_object=SupportTicket)
 
+console.print("[bold cyan]Agent 3 — parse failure[/] · no tools, model + strict Pydantic parser · prompt/schema drift crashes it")
 console.print("[dim]Type a customer complaint to turn into a ticket — 'q' to quit.[/]")
 console.print(
     "[dim]Try: Your ValleyCloud server deleted my invoice data and I have an audit tomorrow!![/]"

@@ -1,5 +1,8 @@
+import warnings
+
 from dotenv import load_dotenv
 
+warnings.filterwarnings("ignore", message="Core Pydantic V1")
 load_dotenv()
 from langchain.agents import create_agent
 from langchain.tools import tool
@@ -32,6 +35,7 @@ prompt = (
 tools = [search_knowledge_base]
 agent = create_agent(model=model, tools=tools, system_prompt=prompt)
 
+print("[bold cyan]Agent 2 — hallucination[/] · tool: search_knowledge_base · invents policies missing from the KB")
 print(
     "[dim]Try: A customer paid for ValleyCloud Pro 20 days ago and wants a refund. Are they eligible?[/]"
 )
