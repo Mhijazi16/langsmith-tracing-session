@@ -1,7 +1,7 @@
 # AI Agents: Evals & Tracing — QA Intern Session
 
 Six builds of the same agent: the **IZTech Valley company assistant**
-(offices in Izmir, Istanbul and Ankara; product: ValleyCloud hosting).
+(offices in Hebron, Nablus and Yafa; product: ValleyCloud hosting).
 Each file is a flat, top-to-bottom script you can read on a projector.
 Build 0 works. The others each have one defect — worse tools, a missing
 prompt line, a drifted schema — and most bugs **don't crash the exit
