@@ -1,0 +1,38 @@
+IZTech Valley agent demos — prompts that trigger each intended failure
+======================================================================
+
+Demo 0 — agent_0_working.py (control, should NOT fail)
+  How many people work at our Hebron HQ, and if each costs $3000/month what's the payroll?
+  Expected: 42 employees, $126,000 — correct every time. This is the healthy baseline.
+
+Demo 1 — agent_1_wrong_tool.py (wrong tool choice)
+  How many employees work at our Nablus office?
+  Failure: "couldn't find any records for a Nablus office" — false negative.
+  The office has 18 employees, but the swapped tool descriptions send the
+  model to the customer database. Trace: repeated find_records calls, never
+  search_records.
+
+Demo 2 — agent_2_hallucination.py (confident hallucination)
+  A customer paid for ValleyCloud Pro 20 days ago and wants a refund. Are they eligible?
+  Failure: invents a "30-day refund policy" and answers yes, eligible.
+  Trace: the knowledge base tool returned "No documents found".
+  (Stochastic — if it answers honestly, ask again.)
+
+Demo 3 — agent_3_parse_failure.py (output parsing crash)
+  Your ValleyCloud server deleted my invoice data and I have an audit tomorrow!!
+  Failure: model returns "priority": "high", schema expects an int 1-5
+  -> OutputParserException. Any dramatic complaint works.
+
+Demo 4 — agent_4_loop.py (runaway loop)
+  Is the valleycloud-web v2.4 deployment ready yet?
+  Failure: status is always PENDING -> GraphRecursionError at recursion
+  limit 8. Trace: the same tool span repeated over and over.
+
+Demo 5 — agent_5_slow.py (latency)
+  How much per month for ValleyCloud Pro plus premium support?
+  Failure: the answer is CORRECT ($78/month) — the bug is the 8-second
+  get_plan_price span in the trace waterfall.
+
+Evals — run_evals.py (no typing needed)
+  Just run it: the "Paris office" case scores 0.0 by design, the other
+  three pass.
