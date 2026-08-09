@@ -8,9 +8,9 @@ from langsmith import Client
 from rich import print
 
 OFFICES = {
-    "izmir": "IZTech Valley HQ (Izmir): 42 employees, opened 2019",
-    "istanbul": "IZTech Valley Istanbul: 18 employees, opened 2022",
-    "ankara": "IZTech Valley Ankara: 7 employees, opened 2024",
+    "hebron": "IZTech Valley HQ (Hebron): 42 employees, opened 2019",
+    "nablus": "IZTech Valley Nablus: 18 employees, opened 2022",
+    "yafa": "IZTech Valley Yafa: 7 employees, opened 2024",
 }
 
 
@@ -30,15 +30,15 @@ agent = create_agent(
 DATASET = "iztech-valley-offices"
 EXAMPLES = [
     {
-        "inputs": {"question": "How many employees work at the Izmir HQ?"},
+        "inputs": {"question": "How many employees work at the Hebron HQ?"},
         "outputs": {"must_mention": "42"},
     },
     {
-        "inputs": {"question": "When did the Istanbul office open?"},
+        "inputs": {"question": "When did the Nablus office open?"},
         "outputs": {"must_mention": "2022"},
     },
     {
-        "inputs": {"question": "How many employees are in the Ankara office?"},
+        "inputs": {"question": "How many employees are in the Yafa office?"},
         "outputs": {"must_mention": "7"},
     },
     {
