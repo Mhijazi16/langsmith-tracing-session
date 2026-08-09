@@ -37,5 +37,7 @@ prompt = (
 tools = [office_info, calculator]
 agent = create_agent(model=model, tools=tools, system_prompt=prompt)
 
-print("[dim]Try: How many people work at our Izmir HQ, and if each costs $3000/month, what's the payroll?[/]")
+print(
+    "[dim]Try: How many people work at our Izmir HQ, and if each costs $3000/month, what's the payroll?[/]"
+)
 chat(agent)
